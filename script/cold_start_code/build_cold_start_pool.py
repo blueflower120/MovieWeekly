@@ -109,9 +109,7 @@ def build_pool_from_csv() -> pd.DataFrame:
     )
 
     links_df = links_df.rename(columns={"movieId": "movie_id"})
-    links_df["link"] = links_df["movie_id"].apply(
-        lambda movie_id: f"https://www.imdb.com/title/tt{int(movie_id):07d}"
-    )
+    links_df["link"] = links_df.apply(build_movie_link_from_links_row, axis=1)
 
     stats_df = (
         ratings_df.groupby("movieId", as_index=False)
@@ -249,6 +247,25 @@ def build_genre_stats(pool_df: pd.DataFrame) -> pd.DataFrame:
         .reset_index(drop=True)
     )
     return genre_stats_df
+
+
+def build_movie_link_from_links_row(row: pd.Series) -> str | None:
+    imdb_id = row.get("imdbId")
+    tmdb_id = row.get("tmdbId")
+
+    if pd.notna(imdb_id):
+        try:
+            return f"https://www.imdb.com/title/tt{int(imdb_id):07d}"
+        except (TypeError, ValueError):
+            pass
+
+    if pd.notna(tmdb_id):
+        try:
+            return f"https://www.themoviedb.org/movie/{int(tmdb_id)}"
+        except (TypeError, ValueError):
+            pass
+
+    return None
 
 
 def parse_genres(raw_value: object) -> list[str]:

@@ -30,11 +30,8 @@ DEFAULT_COLD_START_MOVIE_SOURCE = "cold_start_pool"
 
 
 def ensure_cold_start_pool_ready() -> Path:
-    pool_path = Path(POOL_PATH)
-    if pool_path.exists():
-        return pool_path
-
     pool_df, _ = build_cold_start_pool()
+    pool_path = Path(POOL_PATH)
     pool_path.parent.mkdir(parents=True, exist_ok=True)
     pool_df.to_csv(pool_path, index=False, encoding="utf-8-sig")
     return pool_path

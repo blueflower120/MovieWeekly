@@ -269,12 +269,12 @@ def render_movie_card(
         if extra_text:
             st.caption(extra_text)
 
+        movie_id = int(recommendation["movie_id"])
         if not show_feedback_actions:
             if link:
                 st.link_button("Open Link", link, use_container_width=True)
             return
 
-        movie_id = int(recommendation["movie_id"])
         interaction_cols = st.columns([1.0, 1.4, 1.0, 1.2])
         with interaction_cols[0]:
             if link:
