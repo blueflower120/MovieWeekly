@@ -1,0 +1,61 @@
+# IDE / editor
+.idea/
+.vscode/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local environment / logs
+.env
+*.log
+
+# Temporary SQLite files
+*.db-wal
+*.db-shm
+
+# Generated figures
+Figure/
+
+# Service / scheduler runtime logs
+data/service_data/*.json
+
+# Keep the small bootstrap file for init_db, but ignore large new-movie source files
+data/new/movies.csv
+data/new/links.csv
+data/new/new_movie_pool_2019_plus.csv
+data/new/remaining_new_movie_pool.csv
+
+# Optional local-only temporary databases
+data/sqlite/temp_*.db
+
+# Generated cold-start artifacts (can be rebuilt)
+data/cold_start_data/cold_start_candidate_pool.csv
+data/cold_start_data/cold_start_ranked_candidates.csv
+data/cold_start_data/cold_start_top10.csv
+data/cold_start_data/genre_popularity_stats.csv
+data/cold_start_data/*config.json
+
+# Retrieval outputs
+data/retrieval_result/
+
+# Prerank generated datasets / artifacts
+data/prerank_data/artifacts/
+data/prerank_data/train_*.csv
+data/prerank_data/valid_prerank.csv
+data/prerank_data/test_prerank.csv
+
+# Rank generated datasets / artifacts
+data/rank_data/artifacts/
+data/rank_data/train_rank_*.csv
+data/rank_data/valid_rank_*.csv
+data/rank_data/test_rank_*.csv
+
+# Rerank generated datasets / artifacts
+data/rerank_data/

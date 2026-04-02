@@ -1,0 +1,22 @@
+{
+  "dense_feature_columns": [
+    "prerank_score",
+    "prerank_rank",
+    "rule_final_score",
+    "usercf_score_norm",
+    "itemcf_score_norm",
+    "multi_hit_bonus",
+    "best_rank_bonus",
+    "best_cf_rank_bonus",
+    "cf_score_product",
+    "recent1_match",
+    "recent3_max_match",
+    "recent3_avg_match",
+    "recent_interest_match",
+    "content_match",
+    "popularity_bonus",
+    "history_len",
+    "high_rating_ratio",
+    "genre_diversity"
+  ]
+}
